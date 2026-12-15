@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Big Sushi · Sushi en Rancagua</title>
+    <meta name="description" content="Sushi en Rancagua, Av. España 41. Vea la carta, arme su roll y envíe su pedido por WhatsApp para retirar en el local." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#E5322B" />
+    <meta property="og:title" content="Big Sushi · Sushi en Rancagua" />
+    <meta property="og:description" content="Sushi en Rancagua, Av. España 41. Vea la carta, arme su roll y envíe su pedido por WhatsApp para retirar en el local." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:url" content="https://dylazsn-web.github.io/big-sushi-demo/" />
+    <meta property="og:image" content="https://dylazsn-web.github.io/big-sushi-demo/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-uO2QryDU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CnxBfVKT.css">
+  
+<style id="pedido-css">
+.pedido{position:relative;z-index:2;background:var(--arroz);color:var(--nori);padding:clamp(56px,9vw,120px) var(--margem) clamp(72px,9vw,120px);border-block:var(--borda) solid var(--nori);scroll-margin-top:0}
+.pedido__cab{max-width:1200px;margin:0 auto clamp(24px,3vw,40px)}
+.pedido__eti{display:inline-block;padding:5px 16px;border:2.5px solid var(--nori);border-radius:999px;background:var(--wasabi);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.pedido__titulo{margin:16px 0 12px;font-family:var(--ff-display);font-weight:400;font-size:clamp(38px,6vw,92px);line-height:1;color:var(--atum);text-shadow:var(--sombra)}
+.pedido__intro{max-width:58ch;font-size:clamp(16px,1.3vw,19px);font-weight:500}
+.pedido__cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);gap:clamp(24px,3vw,48px);align-items:start;max-width:1200px;margin:0 auto}
+.pedido__carta{min-width:0}
+.pedido__entrega{margin:0 0 28px;padding:0;border:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pedido__entrega legend{float:left;margin-right:6px;padding:0;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;line-height:46px}
+.pedido__radio{position:relative;cursor:pointer}
+.pedido__radio input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pedido__radio span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2.5px solid var(--nori);border-radius:999px;background:#fffaf0;font-weight:700;font-size:15px}
+.pedido__radio input:checked+span{background:var(--nori);color:var(--arroz);box-shadow:3px 3px 0 var(--atum)}
+.pedido__radio input:focus-visible+span{outline:3px solid var(--wasabi);outline-offset:3px}
+.pedido__solo{display:inline-block;margin:0 0 28px;padding:10px 20px;border:2.5px solid var(--nori);border-radius:999px;background:var(--nori);color:var(--arroz);font-weight:700;font-size:15px}
+.pedido__grupo{margin:0 0 30px}
+.pedido__grupo-titulo{margin:0 0 12px;font-family:var(--ff-display);font-weight:400;font-size:clamp(22px,2.4vw,32px);line-height:1.05;color:var(--indigo)}
+.pedido__lista{display:grid;gap:12px}
+.pitem{padding:14px 16px;border:3px solid var(--nori);border-radius:14px;background:#fffaf0;box-shadow:3px 3px 0 var(--nori)}
+.pitem.is-on{background:#fff;box-shadow:3px 3px 0 var(--wasabi);border-color:var(--nori)}
+.pitem__fila{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pitem__txt{min-width:0}
+.pitem__nombre{font-weight:700;font-size:17px;line-height:1.25}
+.pitem__detalle{font-size:14px;line-height:1.35;opacity:.75;margin-top:2px}
+.pitem__precio{margin-top:4px;font-family:var(--ff-display);font-size:16px;color:var(--atum)}
+.pitem__precio--sin{font-family:var(--ff-texto);font-weight:700;font-size:13px;color:var(--indigo)}
+.pitem__cant{display:flex;align-items:center;gap:6px;flex:none}
+.pitem__cant button{width:44px;height:44px;border:2.5px solid var(--nori);border-radius:50%;background:var(--wasabi);font-size:24px;line-height:1;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.pitem__cant button.pitem__menos{background:var(--arroz)}
+.pitem__cant button:disabled{opacity:.35;cursor:default}
+.pitem__n{min-width:30px;text-align:center;font-weight:700;font-size:19px}
+.pitem__nota{display:block;margin-top:10px}
+.pitem__nota[hidden]{display:none}
+.pitem__nota span{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.pedido input[type=text],.pedido input[type=date],.pedido input[type=time],.pedido textarea{width:100%;min-height:46px;padding:10px 12px;border:2.5px solid var(--nori);border-radius:12px;background:var(--arroz);color:var(--nori);font:inherit;font-size:16px}
+.pedido textarea{min-height:76px;resize:vertical}
+.arm{margin:0 0 34px;padding:18px;border:3px solid var(--nori);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--wasabi)}
+.arm__intro{margin:0 0 14px;font-size:15px;font-weight:500;max-width:60ch}
+.arm__campo{margin:0 0 14px;padding:0;border:0;min-width:0}
+.arm__campo legend{padding:0;margin-bottom:8px;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.arm__chips{display:flex;flex-wrap:wrap;gap:8px}
+.arm__chip{position:relative;cursor:pointer}
+.arm__chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.arm__chip span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:2.5px solid var(--nori);border-radius:999px;background:#fffaf0;font-weight:700;font-size:15px}
+.arm__chip em{font-style:normal;font-family:var(--ff-display);font-size:13px;color:var(--atum)}
+.arm__chip input:checked+span{background:var(--nori);color:var(--arroz);box-shadow:3px 3px 0 var(--atum)}
+.arm__chip input:checked+span em{color:var(--salmao)}
+.arm__chip input:focus-visible+span{outline:3px solid var(--wasabi);outline-offset:3px}
+.arm__vista{margin:4px 0 12px;font-weight:700;font-size:16px;min-height:24px}
+.arm__agregar{width:100%;max-width:420px;height:auto;min-height:48px;white-space:normal}
+.arm__agregar:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.resumen__quitar{margin-left:8px;padding:2px 10px;min-height:30px;border:1.5px solid var(--arroz);border-radius:999px;background:transparent;color:var(--arroz);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pedido__pie{margin-top:8px;font-size:14px;font-weight:700;opacity:.8}
+.pedido__resumen{position:sticky;top:calc(var(--nav-h) + 12px);padding:22px;border:4px solid var(--nori);border-radius:var(--raio);background:var(--nori);color:var(--arroz);box-shadow:6px 6px 0 var(--atum);scroll-margin-top:calc(var(--nav-h) + 12px)}
+.resumen__titulo{font-family:var(--ff-display);font-weight:400;font-size:28px;line-height:1;color:var(--salmao)}
+.resumen__vacio{margin-top:12px;opacity:.85}
+.resumen__lista{margin:14px 0 0;display:grid;gap:10px}
+.resumen__lista li{padding-bottom:10px;border-bottom:1.5px dashed rgba(247,238,219,.35);font-size:16px}
+.resumen__lista b{color:var(--wasabi)}
+.resumen__lista i{display:block;font-style:normal;font-size:14px;opacity:.85}
+.resumen__total{margin-top:14px;font-weight:700}
+.resumen__total small{display:block;font-weight:500;opacity:.8;font-size:13px;margin-top:2px}
+.resumen__campos{margin-top:16px;display:grid;gap:12px}
+.resumen__campos label>span{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.resumen__duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resumen__error{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--atum);color:#fff;font-weight:700;font-size:14px}
+.resumen__error[hidden]{display:none}
+.resumen__acciones{margin-top:16px;display:grid;gap:10px}
+.resumen__acciones .botao{width:100%;white-space:normal;text-align:center;height:auto;min-height:48px;padding:10px 18px}
+.resumen__acciones .botao--nori{background:transparent;color:var(--arroz);border-color:var(--arroz);box-shadow:none}
+.resumen__acciones a[aria-disabled=true]{opacity:.45;cursor:not-allowed;box-shadow:none;pointer-events:none}
+.resumen__conf{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:15px;cursor:pointer}
+.resumen__conf input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--wasabi)}
+.resumen__datos{margin-top:12px;font-size:15px;display:grid;gap:4px}
+.resumen__datos span{opacity:.75}
+.pedido__barra{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px var(--margem) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(22,24,27,.55));display:none}
+.pedido__barra .botao{width:100%;font-size:16px}
+@media (max-width:900px){
+  .pedido__cuerpo{grid-template-columns:minmax(0,1fr)}
+  .pedido__resumen{position:static}
+  .pedido__barra:not([hidden]){display:block}
+}
+@media (max-width:420px){
+  .pitem__fila{align-items:flex-start;flex-direction:column}
+  .pitem__cant{align-self:flex-end}
+  .resumen__duo{grid-template-columns:1fr}
+}
+</style>
+  </head>
+  <body>
+    <div class="loader" aria-hidden="true">
+      <div class="loader__box">
+        <svg class="nigiri" viewBox="0 0 240 170" role="img">
+          <ellipse class="nigiri__sombra" cx="120" cy="150" rx="92" ry="10" />
+          <g class="nigiri__arroz">
+            <path d="M34 112c0-30 34-50 86-50s86 20 86 50c0 20-28 32-86 32s-86-12-86-32z" />
+            <g class="nigiri__graos">
+              <ellipse cx="62" cy="108" rx="7" ry="4" transform="rotate(-20 62 108)" />
+              <ellipse cx="88" cy="124" rx="7" ry="4" transform="rotate(15 88 124)" />
+              <ellipse cx="120" cy="132" rx="7" ry="4" transform="rotate(-8 120 132)" />
+              <ellipse cx="152" cy="124" rx="7" ry="4" transform="rotate(22 152 124)" />
+              <ellipse cx="178" cy="110" rx="7" ry="4" transform="rotate(-25 178 110)" />
+              <ellipse cx="106" cy="114" rx="6" ry="3.5" transform="rotate(30 106 114)" />
+              <ellipse cx="138" cy="112" rx="6" ry="3.5" transform="rotate(-30 138 112)" />
+            </g>
+          </g>
+          <ellipse class="nigiri__wasabi" cx="120" cy="70" rx="20" ry="8" />
+          <g class="nigiri__peixe">
+            <clipPath id="peixe-forma"><path d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" /></clipPath>
+            <path class="nigiri__salmao" d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" />
+            <g clip-path="url(#peixe-forma)" class="nigiri__gordura">
+              <path d="M40 120 90 20" /><path d="M78 120 128 20" /><path d="M116 120 166 20" /><path d="M154 120 204 20" /><path d="M192 120 242 20" />
+            </g>
+            <path class="nigiri__contorno" d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" />
+          </g>
+          <rect class="nigiri__nori" x="104" y="34" width="30" height="104" rx="4" transform="rotate(4 119 86)" />
+        </svg>
+        <p class="loader__passo" aria-live="polite">Cargando la carta…</p>
+      </div>
+      <svg class="loader__onda" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0h1440v40c-120 50-240 70-360 50S840 20 720 40 480 110 360 100 120 30 0 60z" /></svg>
+    </div>
+
+    <header class="nav">
+      <a class="nav__logo" href="#topo" aria-label="Big Sushi, inicio">BIG SUSHI<span lang="ja">すし</span></a>
+      <nav class="nav__links" aria-label="Secciones">
+        <a href="#cardapio" style="--r: -4deg">Menú</a>
+        <a href="#dia" style="--r: 3deg">Cómo pedir</a>
+        <a href="#visitar" style="--r: -2deg">Dónde estamos</a>
+      </nav>
+      <a class="botao botao--nori nav__cta" href="#pedido" style="--r: -3deg"><span class="nav__cta-largo">Pedir para retiro</span><span class="nav__cta-corto" aria-hidden="true">Pedir</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="topo">
+        <canvas class="petalas" data-camada="fundo" aria-hidden="true"></canvas>
+        <div class="moldura" aria-hidden="true">
+          <span class="moldura__rotulo moldura__rotulo--a">Pida por WhatsApp</span>
+          <span class="moldura__rotulo moldura__rotulo--b" lang="ja">すし · シャリ</span>
+          <span class="moldura__rotulo moldura__rotulo--c">Sushi</span>
+          <span class="moldura__rotulo moldura__rotulo--d">Rancagua · O'Higgins</span>
+        </div>
+        <h1 class="hero__palavra" aria-label="Big Sushi" data-palavra="BIG SUSHI"><span>B</span><span>I</span><span>G</span><span>&nbsp;</span><span>S</span><span>U</span><span>S</span><span>H</span><span>I</span></h1>
+        <canvas class="petalas" data-camada="meio" aria-hidden="true"></canvas>
+        <img src="./assets/recorte-1-IFas3jRp.webp" alt="Bandeja de rolls envueltos en palta y en tempura, con salsa de soya al centro" width="1196" height="682" class="hero__barca" fetchpriority="high" />
+        <img src="./assets/utensilio-2-Bh5rBnQw.webp" alt="" width="800" height="773" class="hero__solto hero__hashi" draggable="false" />
+        <img src="./assets/utensilio-2-Bh5rBnQw.webp" alt="" width="800" height="773" class="hero__solto hero__hashi2" draggable="false" />
+        <img src="./assets/utensilio-3-BUZ83uG8.webp" alt="" width="700" height="680" class="hero__solto hero__pratinho" />
+        <img src="./assets/utensilio-4-B70N8liN.webp" alt="" width="600" height="566" class="hero__solto hero__shoyu" />
+        <canvas class="petalas" data-camada="frente" aria-hidden="true"></canvas>
+        <p class="hero__etiqueta">Sushi en Rancagua</p>
+        <svg class="selo" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="98" />
+          <defs><path id="selo-volta" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" /></defs>
+          <text><textPath href="#selo-volta" textLength="458" lengthAdjust="spacing">SUSHI • PARA RETIRO • RANCAGUA •</textPath></text>
+          <text class="selo__meio" x="100" y="114" text-anchor="middle" lang="ja">すし</text>
+        </svg>
+        <p class="hero__frase">Mire la carta, arme su roll y envíe su pedido por WhatsApp para retirar en el local.</p>
+        <div class="hero__pedido">
+          <p class="hero__hoje"><span class="ponto"></span><span class="hero__hoje-texto">Atendiendo lun a sáb, 12:30 a 22:45</span></p>
+          <a class="botao botao--arroz" href="#pedido">Pedir para retiro</a>
+        </div>
+      </section>
+      <div class="faixas" aria-label="Platos de la casa">
+        <div class="faixa faixa--nori"><div class="faixa__trilho"><span class="faixa__item">Rolls a elección<img src="./assets/mini-9-C-yL16fP.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Roll Acevichado<img src="./assets/mini-10-bJsBK8Hv.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Roll sin arroz<img src="./assets/mini-11-U5j_xLcr.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Bandeja 60 piezas Premium<img src="./assets/mini-12-Cp3Dl98u.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Ceviche Big Sushi<span class="faixa__bola"></span></span><span class="faixa__item">Gohan Mariscos<span class="faixa__bola"></span></span></div></div>
+        <div class="faixa faixa--arroz"><div class="faixa__trilho faixa__trilho--volta"><span class="faixa__item">Gohan Mariscos<span class="faixa__bola"></span></span><span class="faixa__item">Ceviche Big Sushi<span class="faixa__bola"></span></span><span class="faixa__item">Bandeja 60 piezas Premium<img src="./assets/mini-12-Cp3Dl98u.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Roll sin arroz<img src="./assets/mini-11-U5j_xLcr.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Roll Acevichado<img src="./assets/mini-10-bJsBK8Hv.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Rolls a elección<img src="./assets/mini-9-C-yL16fP.webp" alt="" width="200" height="200" loading="lazy" /></span></div></div>
+      </div>
+      <section class="dia" id="dia" aria-label="El día en Big Sushi">
+        <div class="dia__palco">
+          <article class="hora" data-cor="#1E3A8A" data-texto="#F7EEDB">
+            <h2 class="hora__num">1</h2>
+            <h3 class="hora__titulo">Elija de la carta</h3>
+            <p class="hora__texto">Agregue bandejas, gohan y rolls con los botones + y −, o arme su propio roll eligiendo base, envoltura y relleno.</p>
+            <div class="hora__fotos hora__fotos--uma">
+              <img src="./assets/dia-13-_i13Z7EA.webp" alt="Roll cubierto con ceviche sobre un plato blanco" width="960" height="1200" loading="lazy" />
+            </div>
+          </article>
+          <article class="hora" data-cor="#F7EEDB" data-texto="#16181B">
+            <h2 class="hora__num">2</h2>
+            <h3 class="hora__titulo">Revise su resumen</h3>
+            <p class="hora__texto">Verá cada producto, las notas y el subtotal de referencia antes de enviar nada.</p>
+            <div class="hora__fotos hora__fotos--uma">
+              <img src="./assets/dia-14-DPUiNJAR.webp" alt="Rolls de salmón, palta y queso crema envueltos en nori" width="960" height="1200" loading="lazy" />
+            </div>
+          </article>
+          <article class="hora" data-cor="#A8C83A" data-texto="#16181B">
+            <h2 class="hora__num">3</h2>
+            <h3 class="hora__titulo">Envíe por WhatsApp</h3>
+            <p class="hora__texto">Se abre WhatsApp con el mensaje ya escrito. El local confirma el total y el retiro.</p>
+            <div class="hora__fotos hora__fotos--uma">
+              <img src="./assets/dia-15-DnAnievZ.webp" alt="Rolls cubiertos en ciboulette con salmón, palta y queso crema" width="960" height="1200" loading="lazy" />
+            </div>
+          </article>
+          <nav class="dia__horas" aria-label="Horarios">
+            <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+          </nav>
+        </div>
+      </section>
+      <section class="cardapio" id="cardapio" aria-label="Menú">
+        <div class="cardapio__palco">
+          <h2 class="cardapio__palavra">ROLLS</h2>
+          <div class="cardapio__fila">
+            <article class="prato prato--arroz">
+              
+              <img src="./assets/menu-5-G50bufST.webp" alt="Rolls cubiertos en ciboulette con salmón, palta y queso crema" width="800" height="800" loading="lazy" />
+              <div class="prato__topo"><h3>Rolls a elección</h3></div>
+              <p class="prato__info">Desde $2.990</p>
+              <p class="prato__desc">Base, envoltura y relleno a su gusto: nueve rellenos y siete envolturas. Todo roll envuelto en salmón, $4.500.</p>
+            </article>
+            <article class="prato prato--salmao">
+              
+              <img src="./assets/menu-6-C4unyw2a.webp" alt="Roll cubierto con ceviche, limón y jengibre sobre un plato blanco" width="800" height="800" loading="lazy" />
+              <div class="prato__topo"><h3>Roll Acevichado</h3><p class="prato__preco">$8.490</p></div>
+              
+              <p class="prato__desc">Relleno de camarones apanados, queso y palta. Envoltura a elección: tempura, palta o queso.</p>
+            </article>
+            <article class="prato prato--wasabi">
+              
+              <img src="./assets/menu-7-DWbcpyym.webp" alt="Roll envuelto en palta con salmón, queso crema y verde" width="800" height="800" loading="lazy" />
+              <div class="prato__topo"><h3>Roll sin arroz</h3></div>
+              <p class="prato__info">Desde $4.490</p>
+              <p class="prato__desc">Tres rellenos a elección. Nori o tempura, $4.490. Envuelto en queso o palta, $5.490. Envuelto en salmón, $6.490.</p>
+            </article>
+            <article class="prato prato--arroz">
+              
+              <img src="./assets/menu-8-L-eScVSN.webp" alt="Bandeja de rolls envueltos en palta y en tempura" width="800" height="800" loading="lazy" />
+              <div class="prato__topo"><h3>Bandeja 60 piezas Premium</h3><p class="prato__preco">$19.990</p></div>
+              
+              <p class="prato__desc">Seis sabores en bandeja: pollo, salmón, carne, kanikama, camarón y pollo.</p>
+            </article>
+            <article class="prato prato--atum">
+              
+              <div class="prato__sem-foto" aria-hidden="true"><p>Ceviche Big Sushi<span lang="ja">すし</span></p></div>
+              <div class="prato__topo"><h3>Ceviche Big Sushi</h3><p class="prato__preco">$6.990</p></div>
+              
+              <p class="prato__desc">De la carta de Premium Big Sushi.</p>
+            </article>
+            <article class="prato prato--salmao">
+              
+              <div class="prato__sem-foto" aria-hidden="true"><p>Gohan Mariscos<span lang="ja">すし</span></p></div>
+              <div class="prato__topo"><h3>Gohan Mariscos</h3><p class="prato__preco">$5.990</p></div>
+              
+              <p class="prato__desc">Base de arroz, queso, palta y cebollín, con camarón y salmón. Apanado adicional, $1.200.</p>
+            </article>
+          </div>
+          <a class="botao botao--wasabi cardapio__botao" href="#pedido">Armar mi pedido</a>
+        </div>
+      </section>
+      <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+        <div class="pedido__cab">
+          <p class="pedido__eti">Su pedido</p>
+          <h2 class="pedido__titulo" id="pedido-titulo">Arme su pedido</h2>
+          <p class="pedido__intro">Arme su propio roll o elija de la carta, revise el resumen y envíe su pedido por WhatsApp. El local confirma el total y el retiro.</p>
+        </div>
+        <div class="pedido__cuerpo">
+          <div class="pedido__carta">
+            <p class="pedido__solo">Retiro en el local</p>
+
+        <div class="arm" id="armado">
+          <h3 class="pedido__grupo-titulo">Arme su roll</h3>
+          <p class="arm__intro">Elija base, envoltura y relleno. Todo roll envuelto en salmón cuesta $4.500; con otra envoltura, el precio de referencia es el del relleno y el local lo confirma.</p>
+          <fieldset class="arm__campo"><legend>1. Base</legend><div class="arm__chips"><label class="arm__chip"><input type="radio" name="arm-base" value="Queso y palta" /><span>Queso y palta</span></label><label class="arm__chip"><input type="radio" name="arm-base" value="Queso y cebollín" /><span>Queso y cebollín</span></label></div></fieldset>
+          <fieldset class="arm__campo"><legend>2. Envoltura</legend><div class="arm__chips"><label class="arm__chip"><input type="radio" name="arm-env" value="Salmón" /><span>Salmón</span></label><label class="arm__chip"><input type="radio" name="arm-env" value="Nori" /><span>Nori</span></label><label class="arm__chip"><input type="radio" name="arm-env" value="Tempura" /><span>Tempura</span></label><label class="arm__chip"><input type="radio" name="arm-env" value="Palta" /><span>Palta</span></label><label class="arm__chip"><input type="radio" name="arm-env" value="Sésamo" /><span>Sésamo</span></label><label class="arm__chip"><input type="radio" name="arm-env" value="Queso" /><span>Queso</span></label><label class="arm__chip"><input type="radio" name="arm-env" value="Ciboulette" /><span>Ciboulette</span></label></div></fieldset>
+          <fieldset class="arm__campo"><legend>3. Relleno</legend><div class="arm__chips"><label class="arm__chip"><input type="radio" name="arm-rel" value="pollo" /><span>Pollo <em>$2.990</em></span></label><label class="arm__chip"><input type="radio" name="arm-rel" value="salmon" /><span>Salmón <em>$3.190</em></span></label><label class="arm__chip"><input type="radio" name="arm-rel" value="carne" /><span>Carne <em>$3.190</em></span></label><label class="arm__chip"><input type="radio" name="arm-rel" value="kanikama" /><span>Kanikama <em>$2.990</em></span></label><label class="arm__chip"><input type="radio" name="arm-rel" value="champinon" /><span>Champiñón <em>$3.190</em></span></label><label class="arm__chip"><input type="radio" name="arm-rel" value="esparrago" /><span>Espárrago <em>$2.990</em></span></label><label class="arm__chip"><input type="radio" name="arm-rel" value="camaron" /><span>Camarón <em>$3.190</em></span></label><label class="arm__chip"><input type="radio" name="arm-rel" value="palmito" /><span>Palmito <em>$2.990</em></span></label><label class="arm__chip"><input type="radio" name="arm-rel" value="choclo" /><span>Choclo <em>$2.990</em></span></label></div></fieldset>
+          <p class="arm__vista" aria-live="polite">Elija base, envoltura y relleno.</p>
+          <button type="button" class="botao botao--wasabi arm__agregar" data-accion="agregar-roll" disabled>Agregar este roll a mi pedido</button>
+        </div>
+
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Roll sin arroz</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="sa-nori">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Roll sin arroz, nori o tempura</p>
+                  <p class="pitem__detalle">3 rellenos a elección. Indíquelos en la nota</p>
+                  <p class="pitem__precio">$4.490</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Roll sin arroz, nori o tempura">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Roll sin arroz, nori o tempura" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Roll sin arroz, nori o tempura">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Roll sin arroz, nori o tempura (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="sa-queso">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Roll sin arroz, envuelto en queso o palta</p>
+                  <p class="pitem__detalle">3 rellenos a elección. Indíquelos en la nota</p>
+                  <p class="pitem__precio">$5.490</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Roll sin arroz, envuelto en queso o palta">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Roll sin arroz, envuelto en queso o palta" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Roll sin arroz, envuelto en queso o palta">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Roll sin arroz, envuelto en queso o palta (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="sa-salmon">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Roll sin arroz, envuelto en salmón</p>
+                  <p class="pitem__detalle">3 rellenos a elección. Indíquelos en la nota</p>
+                  <p class="pitem__precio">$6.490</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Roll sin arroz, envuelto en salmón">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Roll sin arroz, envuelto en salmón" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Roll sin arroz, envuelto en salmón">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Roll sin arroz, envuelto en salmón (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Premium Big Sushi</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="ceviche">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Ceviche Big Sushi</p>
+                  
+                  <p class="pitem__precio">$6.990</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Ceviche Big Sushi">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Ceviche Big Sushi" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Ceviche Big Sushi">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Ceviche Big Sushi (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="acevichado">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Roll Acevichado</p>
+                  <p class="pitem__detalle">Camarones apanados, queso y palta. Envoltura a elección (tempura, palta o queso): indíquela en la nota</p>
+                  <p class="pitem__precio">$8.490</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Roll Acevichado">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Roll Acevichado" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Roll Acevichado">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Roll Acevichado (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="gohan-mar">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Gohan Mariscos</p>
+                  <p class="pitem__detalle">Arroz, queso, palta, cebollín, camarón y salmón</p>
+                  <p class="pitem__precio">$5.990</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Gohan Mariscos">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Gohan Mariscos" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Gohan Mariscos">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Gohan Mariscos (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="gohan-mar-ap">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Apanado adicional para Gohan Mariscos</p>
+                  
+                  <p class="pitem__precio">$1.200</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Apanado adicional para Gohan Mariscos">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Apanado adicional para Gohan Mariscos" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Apanado adicional para Gohan Mariscos">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Apanado adicional para Gohan Mariscos (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="gohan-mixto">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Gohan Mixto</p>
+                  <p class="pitem__detalle">Pollo y carne</p>
+                  <p class="pitem__precio">$4.990</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Gohan Mixto">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Gohan Mixto" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Gohan Mixto">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Gohan Mixto (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Bandejas</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="b50-mix">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">50 piezas mixtas</p>
+                  <p class="pitem__detalle">Pollo, salmón, camarón, carne y palta, 10 piezas de cada uno</p>
+                  <p class="pitem__precio">$16.490</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 50 piezas mixtas">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 50 piezas mixtas" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 50 piezas mixtas">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 50 piezas mixtas (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="b50-temp">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">50 piezas en tempura</p>
+                  <p class="pitem__detalle">Camarón, salmón, carne, pollo y palta, 10 piezas de cada uno</p>
+                  <p class="pitem__precio pitem__precio--sin">Precio a confirmar por WhatsApp</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 50 piezas en tempura">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 50 piezas en tempura" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 50 piezas en tempura">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 50 piezas en tempura (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="b60-mix">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">60 piezas mixtas</p>
+                  <p class="pitem__detalle">Pollo, kanikama, camarón, palmito, choclo y carne, 10 piezas de cada uno</p>
+                  <p class="pitem__precio">$14.490</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 60 piezas mixtas">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 60 piezas mixtas" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 60 piezas mixtas">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 60 piezas mixtas (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="b60-temp">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">60 piezas en tempura</p>
+                  <p class="pitem__detalle">Pollo, palmito, carne, kanikama, camarón y champiñón, 10 piezas de cada uno</p>
+                  <p class="pitem__precio pitem__precio--sin">Precio a confirmar por WhatsApp</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 60 piezas en tempura">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 60 piezas en tempura" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 60 piezas en tempura">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 60 piezas en tempura (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="b60-prem">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">60 piezas Premium</p>
+                  <p class="pitem__detalle">Pollo, salmón, carne, kanikama, camarón y pollo, 10 piezas de cada uno</p>
+                  <p class="pitem__precio">$19.990</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 60 piezas Premium">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 60 piezas Premium" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 60 piezas Premium">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 60 piezas Premium (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="b80">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">80 piezas, mixtas o en tempura</p>
+                  <p class="pitem__detalle">Indique mixtas o en tempura en la nota</p>
+                  <p class="pitem__precio">$22.490</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 80 piezas, mixtas o en tempura">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 80 piezas, mixtas o en tempura" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 80 piezas, mixtas o en tempura">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 80 piezas, mixtas o en tempura (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="b100">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">100 piezas, mixtas o en tempura</p>
+                  <p class="pitem__detalle">Indique mixtas o en tempura en la nota</p>
+                  <p class="pitem__precio">$25.990</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 100 piezas, mixtas o en tempura">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 100 piezas, mixtas o en tempura" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 100 piezas, mixtas o en tempura">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 100 piezas, mixtas o en tempura (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
+            <p class="pedido__pie">Precios de referencia de la carta del local. El local confirma el total.</p>
+          </div>
+          <aside class="pedido__resumen" id="pedido-resumen" aria-label="Resumen de su pedido"></aside>
+        </div>
+        <div class="pedido__barra" hidden>
+          <a class="botao botao--wasabi" href="#pedido-resumen"><span class="pedido__barra-n">0</span> en su pedido · Ver resumen</a>
+        </div>
+      </section>
+
+      <section class="mural" id="resenas" aria-label="Lo que dicen en Google">
+        <div class="mural__topo">
+          <h2>Lo que dicen en Google</h2>
+          <p>Reseñas publicadas en Google Maps. <span class="mural__dica">Arrástrelas para moverlas.</span></p>
+        </div>
+        <div class="mural__campo mural__campo--uma">
+          <figure class="polaroid polaroid--texto" style="--x: 16%; --y: 6%; --r: -6deg">
+            <span class="polaroid__aspas" aria-hidden="true">“</span>
+            <figcaption><span class="polaroid__estrelas" aria-label="5 de 5 estrellas">★★★★★</span>“Excelente atención, muy amables las personas que atienden, muy ricos los sushi , me lo recomendaron y no decepcionaron , súper recomendable lugar .”<cite>willians jose mojica quevedo · Google</cite></figcaption>
+          </figure>
+          <figure class="polaroid polaroid--texto" style="--x: 54%; --y: 12%; --r: 5deg">
+            <span class="polaroid__aspas" aria-hidden="true">“</span>
+            <figcaption><span class="polaroid__estrelas" aria-label="5 de 5 estrellas">★★★★★</span>“excelente, muy rico todo. Atienden muy bien”<cite>tomas villegas muñoz · Google</cite></figcaption>
+          </figure>
+        </div>
+      </section>
+      <div class="faixas faixas--uma" style="--antes: var(--salmao)" aria-hidden="true">
+        <div class="faixa faixa--nori faixa--avisos"><div class="faixa__trilho"><span class="faixa__item">Carta y pedido en un solo lugar<span class="faixa__bola"></span></span><span class="faixa__item">Retiro en el local o pedido por WhatsApp<span class="faixa__bola"></span></span><span class="faixa__item">Precios de referencia de la carta del local<span class="faixa__bola"></span></span><span class="faixa__item">Av. España 41, Rancagua<span class="faixa__bola"></span></span></div></div>
+      </div>
+      <footer class="fecho" id="visitar">
+        <img src="./assets/recorte-16-Dg6DOyuG.webp" alt="Roll cubierto con ceviche, limón y jengibre" width="1000" height="1140" class="fecho__combinado" loading="lazy" />
+        <div class="comanda">
+          <div class="comanda__papel">
+            <div class="comanda__topo"><p class="comanda__marca">BIG SUSHI</p><p class="comanda__mesa">COMANDA</p></div>
+            <p class="comanda__end">Av. España 41 · Rancagua · O'Higgins<br /><a class="comanda__mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Big+sushi+Rancagua+Av.+Espa%C3%B1a+41" target="_blank" rel="noopener">Cómo llegar ↗</a></p>
+            <ul class="comanda__horas">
+              <li><span>Lun a sáb</span><i></i><span>12:30 a 22:45</span></li>
+              <li><span>Pedido</span><i></i><span>Por WhatsApp, retiro en el local</span></li>
+              <li><span>Total</span><i></i><span>Lo confirma el local</span></li>
+            </ul>
+            <div class="comanda__links">
+              <a href="#cardapio">Menú</a>
+              <a href="#dia">Cómo pedir</a>
+              <a href="https://wa.me/56973195934" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="comanda__tel" href="https://wa.me/56973195934" target="_blank" rel="noopener">+56 9 7319 5934</a>
+            </div>
+            <a class="botao botao--nori comanda__botao" href="#pedido">Pedir para retiro</a>
+            <p class="comanda__obrigado">¡Arigatō! Vuelva con hambre.</p>
+            <p class="comanda__pe">© 2026 Big Sushi</p>
+          </div>
+        </div>
+        <p class="fecho__palavra" aria-hidden="true">BIG SUSHI</p>
+      </footer>
+    </main>
+
+    <p class="fresco" aria-hidden="true">¡Pídalo!</p>
+    <script type="application/json" id="datos-local">{"horarios":[{"horas":"12:30 a 22:45","dias":[1,2,3,4,5,6]}],"passos":["Cargando la carta…","Preparando el arroz…","Casi listo…","¡Itadakimasu!"]}</script>
+  <script type="application/json" id="pedido-datos">{"nombre":"Big Sushi","whatsapp":"56973195934","etiqueta":"Su pedido","titulo":"Arme su pedido","intro":"Arme su propio roll o elija de la carta, revise el resumen y envíe su pedido por WhatsApp. El local confirma el total y el retiro.","entregas":[{"id":"retiro","label":"Retiro en el local","mensaje":"Retiro en el local"}],"fecha":false,"saludo":"Hola Big Sushi, quisiera hacer un pedido para retirar en el local","cierreMensaje":"Revisé este resumen y confirmo que es lo que quiero pedir. Quedo atento a que me confirmen el total y el retiro.","pieCarta":"Precios de referencia de la carta del local. El local confirma el total.","armado":{"titulo":"Arme su roll","intro":"Elija base, envoltura y relleno. Todo roll envuelto en salmón cuesta $4.500; con otra envoltura, el precio de referencia es el del relleno y el local lo confirma.","base":["Queso y palta","Queso y cebollín"],"envoltura":["Salmón","Nori","Tempura","Palta","Sésamo","Queso","Ciboulette"],"rellenos":[{"id":"pollo","nombre":"Pollo","precio":2990},{"id":"salmon","nombre":"Salmón","precio":3190},{"id":"carne","nombre":"Carne","precio":3190},{"id":"kanikama","nombre":"Kanikama","precio":2990},{"id":"champinon","nombre":"Champiñón","precio":3190},{"id":"esparrago","nombre":"Espárrago","precio":2990},{"id":"camaron","nombre":"Camarón","precio":3190},{"id":"palmito","nombre":"Palmito","precio":2990},{"id":"choclo","nombre":"Choclo","precio":2990}],"salmonPrecio":4500},"grupos":[{"titulo":"Roll sin arroz","items":[{"id":"sa-nori","nombre":"Roll sin arroz, nori o tempura","detalle":"3 rellenos a elección. Indíquelos en la nota","precio":4490},{"id":"sa-queso","nombre":"Roll sin arroz, envuelto en queso o palta","detalle":"3 rellenos a elección. Indíquelos en la nota","precio":5490},{"id":"sa-salmon","nombre":"Roll sin arroz, envuelto en salmón","detalle":"3 rellenos a elección. Indíquelos en la nota","precio":6490}]},{"titulo":"Premium Big Sushi","items":[{"id":"ceviche","nombre":"Ceviche Big Sushi","precio":6990},{"id":"acevichado","nombre":"Roll Acevichado","detalle":"Camarones apanados, queso y palta. Envoltura a elección (tempura, palta o queso): indíquela en la nota","precio":8490},{"id":"gohan-mar","nombre":"Gohan Mariscos","detalle":"Arroz, queso, palta, cebollín, camarón y salmón","precio":5990},{"id":"gohan-mar-ap","nombre":"Apanado adicional para Gohan Mariscos","precio":1200},{"id":"gohan-mixto","nombre":"Gohan Mixto","detalle":"Pollo y carne","precio":4990}]},{"titulo":"Bandejas","items":[{"id":"b50-mix","nombre":"50 piezas mixtas","detalle":"Pollo, salmón, camarón, carne y palta, 10 piezas de cada uno","precio":16490},{"id":"b50-temp","nombre":"50 piezas en tempura","detalle":"Camarón, salmón, carne, pollo y palta, 10 piezas de cada uno"},{"id":"b60-mix","nombre":"60 piezas mixtas","detalle":"Pollo, kanikama, camarón, palmito, choclo y carne, 10 piezas de cada uno","precio":14490},{"id":"b60-temp","nombre":"60 piezas en tempura","detalle":"Pollo, palmito, carne, kanikama, camarón y champiñón, 10 piezas de cada uno"},{"id":"b60-prem","nombre":"60 piezas Premium","detalle":"Pollo, salmón, carne, kanikama, camarón y pollo, 10 piezas de cada uno","precio":19990},{"id":"b80","nombre":"80 piezas, mixtas o en tempura","detalle":"Indique mixtas o en tempura en la nota","precio":22490},{"id":"b100","nombre":"100 piezas, mixtas o en tempura","detalle":"Indique mixtas o en tempura en la nota","precio":25990}]}]}</script>
+<script id="pedido-js">
+(() => {
+  const cfg = JSON.parse(document.getElementById('pedido-datos').textContent);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fmt = (n) => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const items = new Map(cfg.grupos.flatMap((g) => g.items).map((i) => [i.id, i]));
+  const orden = [...items.keys()];
+  const A = cfg.armado;
+  const elegido = { base: '', env: '', rel: '' };
+  const rolActual = () => {
+    if (!elegido.base || !elegido.env || !elegido.rel) return null;
+    const r = A.rellenos.find((x) => x.id === elegido.rel);
+    const precio = elegido.env === 'Salmón' ? A.salmonPrecio : r.precio;
+    return { id: 'roll|' + elegido.base + '|' + elegido.env + '|' + r.id, nombre: 'Roll armado: relleno ' + r.nombre.toLowerCase() + ', base ' + elegido.base.toLowerCase() + ', envoltura ' + elegido.env.toLowerCase(), precio };
+  };
+  const pintaArmado = () => {
+    const rol = rolActual();
+    $('.arm__vista').textContent = rol ? rol.nombre.replace('Roll armado: ', 'Su roll: ') + ' · ' + fmt(rol.precio) : 'Elija base, envoltura y relleno.';
+    $('.arm__agregar').disabled = !rol;
+  };
+  const estado = new Map();           // id -> { qty, nota }
+  const campos = { nombre: '', direccion: '', fecha: '', hora: '', general: '' };
+  let entrega = cfg.entregas[0].id;
+  let paso = 'edicion';               // 'edicion' | 'revision'
+  const el = $('#pedido-resumen');
+  const sec = $('#pedido');
+  const barra = $('.pedido__barra');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const lineas = () => orden.filter((id) => (estado.get(id)?.qty || 0) > 0).map((id) => ({ it: items.get(id), ...estado.get(id) }));
+  const cuenta = () => lineas().reduce((a, l) => a + l.qty, 0);
+  const totales = () => {
+    const ls = lineas();
+    const con = ls.filter((l) => l.it.precio);
+    return { subtotal: con.reduce((a, l) => a + l.it.precio * l.qty, 0), sinPrecio: ls.filter((l) => !l.it.precio), conPrecio: con.length };
+  };
+  const ent = () => cfg.entregas.find((e) => e.id === entrega);
+  const pideFecha = () => !!cfg.fecha && ent().id === 'retiro';
+
+  function fechaBonita(v) {
+    if (!v) return '';
+    const [a, m, d] = v.split('-').map(Number);
+    const dt = new Date(a, m - 1, d);
+    const dia = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][dt.getDay()];
+    return dia + ' ' + String(d).padStart(2, '0') + '-' + String(m).padStart(2, '0') + '-' + a;
+  }
+
+  function mensaje() {
+    const t = totales();
+    const L = [cfg.saludo, ''];
+    L.push('Entrega: ' + ent().mensaje);
+    if (ent().direccion) L.push('Dirección: ' + campos.direccion.trim());
+    if (pideFecha()) {
+      L.push('Día preferido: ' + fechaBonita(campos.fecha));
+      L.push('Hora preferida: ' + campos.hora);
+      L.push('(a confirmar por el local)');
+    }
+    if (campos.nombre.trim()) L.push('Nombre: ' + campos.nombre.trim());
+    L.push('', 'Mi pedido:');
+    lineas().forEach((l) => L.push('- ' + l.qty + ' x ' + l.it.nombre + (l.nota.trim() ? ' (nota: ' + l.nota.trim() + ')' : '')));
+    if (campos.general.trim()) L.push('', 'Nota general: ' + campos.general.trim());
+    L.push('');
+    if (t.conPrecio) L.push('Subtotal de referencia: ' + fmt(t.subtotal) + (t.sinPrecio.length ? ' (no incluye: ' + t.sinPrecio.map((l) => l.it.nombre).join(', ') + '; precio a confirmar)' : ''));
+    else L.push('Precio a confirmar por el local.');
+    L.push('Los precios son de referencia; el local confirma el total.');
+    L.push('', cfg.cierreMensaje);
+    return L.join('\n');
+  }
+  const waUrl = () => 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(mensaje());
+
+  function totalHtml() {
+    const t = totales();
+    if (!cuenta()) return '';
+    if (!t.conPrecio) return '<p class="resumen__total">Total a confirmar por WhatsApp</p>';
+    return '<p class="resumen__total">Subtotal de referencia: ' + fmt(t.subtotal) +
+      '<small>' + (t.sinPrecio.length ? 'No incluye: ' + t.sinPrecio.map((l) => esc(l.it.nombre)).join(', ') + ' (precio a confirmar por WhatsApp). ' : '') + 'Precios de referencia; el local confirma el total.</small></p>';
+  }
+
+  function pintaLista() {
+    $$('.pitem').forEach((li) => {
+      const e = estado.get(li.dataset.id) || { qty: 0, nota: '' };
+      $('.pitem__n', li).textContent = e.qty;
+      $('.pitem__menos', li).disabled = e.qty === 0;
+      li.classList.toggle('is-on', e.qty > 0);
+      $('.pitem__nota', li).hidden = e.qty === 0;
+    });
+    const n = cuenta();
+    $('.pedido__barra-n').textContent = n;
+    barra.hidden = n === 0;
+  }
+
+  function pintaResumen(error) {
+    const ls = lineas();
+    if (paso === 'revision') return pintaRevision();
+    const e = ent();
+    el.innerHTML =
+      '<h3 class="resumen__titulo">Su pedido</h3>' +
+      (ls.length
+        ? '<ul class="resumen__lista">' + ls.map((l) => '<li><b>' + l.qty + ' ×</b> ' + esc(l.it.nombre) + (String(l.it.id).startsWith('roll|') ? '<button type="button" class="resumen__quitar" data-accion="quitar" data-id="' + esc(l.it.id) + '" aria-label="Quitar uno: ' + esc(l.it.nombre) + '">Quitar uno</button>' : '') + (l.nota.trim() ? '<i>Nota: ' + esc(l.nota.trim()) + '</i>' : '') + '</li>').join('') + '</ul>' + totalHtml()
+        : '<p class="resumen__vacio">Aún no agrega productos. Use los botones + de la carta.</p>') +
+      '<div class="resumen__campos">' +
+        '<label><span>Su nombre (opcional)</span><input type="text" data-c="nombre" maxlength="60" autocomplete="name" value="' + esc(campos.nombre) + '" /></label>' +
+        (e.direccion ? '<label><span>Dirección de entrega</span><input type="text" data-c="direccion" maxlength="120" autocomplete="street-address" value="' + esc(campos.direccion) + '" /></label>' : '') +
+        (pideFecha() ? '<div class="resumen__duo"><label><span>Día preferido</span><input type="date" data-c="fecha" value="' + esc(campos.fecha) + '" /></label><label><span>Hora preferida</span><input type="time" data-c="hora" value="' + esc(campos.hora) + '" /></label></div>' : '') +
+        '<label><span>Nota general (opcional)</span><textarea data-c="general" maxlength="240">' + esc(campos.general) + '</textarea></label>' +
+      '</div>' +
+      '<p class="resumen__error" role="alert" ' + (error ? '' : 'hidden') + '>' + esc(error || '') + '</p>' +
+      '<div class="resumen__acciones"><button type="button" class="botao botao--arroz" data-accion="revisar">Revisar mi pedido</button></div>';
+  }
+
+  function pintaRevision() {
+    const ls = lineas();
+    const e = ent();
+    el.innerHTML =
+      '<h3 class="resumen__titulo">Confirme su pedido</h3>' +
+      '<ul class="resumen__lista">' + ls.map((l) => '<li><b>' + l.qty + ' ×</b> ' + esc(l.it.nombre) + '<i>' + (l.nota.trim() ? 'Nota: ' + esc(l.nota.trim()) : 'Sin nota') + '</i></li>').join('') + '</ul>' +
+      totalHtml() +
+      '<div class="resumen__datos">' +
+        '<p><span>Entrega:</span> ' + esc(e.label) + '</p>' +
+        (e.direccion ? '<p><span>Dirección:</span> ' + esc(campos.direccion.trim()) + '</p>' : '') +
+        (pideFecha() ? '<p><span>Día preferido:</span> ' + esc(fechaBonita(campos.fecha)) + '</p><p><span>Hora preferida:</span> ' + esc(campos.hora) + '</p><p><span>El local confirma el día y la hora.</span></p>' : '') +
+        (campos.nombre.trim() ? '<p><span>Nombre:</span> ' + esc(campos.nombre.trim()) + '</p>' : '') +
+        (campos.general.trim() ? '<p><span>Nota general:</span> ' + esc(campos.general.trim()) + '</p>' : '') +
+      '</div>' +
+      '<label class="resumen__conf"><input type="checkbox" data-accion="confirmo" /><span>Confirmo que este es el pedido que quiero enviar.</span></label>' +
+      '<div class="resumen__acciones"><a class="botao botao--wasabi" data-accion="enviar" role="link" aria-disabled="true" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
+      '<button type="button" class="botao botao--nori" data-accion="editar">Volver a editar</button></div>';
+  }
+
+  function valida() {
+    if (!cuenta()) return 'Agregue al menos un producto.';
+    const e = ent();
+    if (e.direccion && !campos.direccion.trim()) return 'Escriba la dirección de entrega.';
+    if (pideFecha() && (!campos.fecha || !campos.hora)) return 'Indique el día y la hora preferidos para el retiro.';
+    return '';
+  }
+
+  // cantidades y notas por producto
+  sec.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button, a[data-accion]');
+    if (!b) return;
+    if (b.dataset.accion === 'agregar-roll') {
+      const rol = rolActual();
+      if (!rol) return;
+      if (!items.has(rol.id)) { items.set(rol.id, rol); orden.push(rol.id); }
+      const e = estado.get(rol.id) || { qty: 0, nota: '' };
+      e.qty = Math.min(e.qty + 1, 20); estado.set(rol.id, e);
+      if (paso === 'revision') paso = 'edicion';
+      pintaLista(); pintaResumen();
+      return;
+    }
+    if (b.dataset.accion === 'quitar') {
+      const e = estado.get(b.dataset.id);
+      if (e) e.qty = Math.max(e.qty - 1, 0);
+      if (paso === 'revision') paso = 'edicion';
+      pintaLista(); pintaResumen();
+      return;
+    }
+    const li = b.closest('.pitem');
+    if (li) {
+      const id = li.dataset.id;
+      const e = estado.get(id) || { qty: 0, nota: '' };
+      if (b.classList.contains('pitem__mas')) e.qty = Math.min(e.qty + 1, 20);
+      else if (b.classList.contains('pitem__menos')) e.qty = Math.max(e.qty - 1, 0);
+      else return;
+      estado.set(id, e);
+      if (paso === 'revision') paso = 'edicion';
+      pintaLista(); pintaResumen();
+      return;
+    }
+    const acc = b.dataset.accion;
+    if (acc === 'revisar') {
+      const err = valida();
+      if (err) { pintaResumen(err); return; }
+      paso = 'revision'; pintaResumen();
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (acc === 'editar') { paso = 'edicion'; pintaResumen(); }
+    else if (acc === 'enviar' && b.getAttribute('aria-disabled') === 'true') ev.preventDefault();
+  });
+  sec.addEventListener('input', (ev) => {
+    const t = ev.target;
+    const li = t.closest('.pitem');
+    if (li && t.matches('input[type=text]')) { const e = estado.get(li.dataset.id); if (e) e.nota = t.value; if (paso === 'edicion') pintaResumen(); return; }
+    if (t.dataset.c) campos[t.dataset.c] = t.value;
+  });
+  sec.addEventListener('change', (ev) => {
+    const t = ev.target;
+    if (t.name === 'arm-base') { elegido.base = t.value; pintaArmado(); }
+    if (t.name === 'arm-env') { elegido.env = t.value; pintaArmado(); }
+    if (t.name === 'arm-rel') { elegido.rel = t.value; pintaArmado(); }
+    if (t.name === 'entrega') { entrega = t.value; paso = 'edicion'; pintaResumen(); }
+    if (t.dataset.c) campos[t.dataset.c] = t.value;
+    if (t.dataset.accion === 'confirmo') {
+      const a = $('a[data-accion=enviar]', el);
+      if (t.checked) { a.href = waUrl(); a.setAttribute('aria-disabled', 'false'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+    }
+  });
+  // la nota de un producto reescribe el resumen solo al salir del campo, para no perder el foco
+  sec.addEventListener('focusout', (ev) => { if (ev.target.closest('.pitem__nota') && paso === 'edicion') pintaResumen(); });
+
+  // barra fija del celular: solo mientras la sección está a la vista y el resumen no
+  const visible = { sec: false, res: false };
+  const actualiza = () => { barra.style.display = ''; barra.classList.toggle('is-oculta', !(visible.sec && !visible.res)); barra.style.visibility = visible.sec && !visible.res ? 'visible' : 'hidden'; };
+  new IntersectionObserver((es) => { visible.sec = es[0].isIntersecting; actualiza(); }, { threshold: 0 }).observe(sec);
+  new IntersectionObserver((es) => { visible.res = es[0].isIntersecting; actualiza(); }, { threshold: 0.15 }).observe(el);
+
+  pintaLista(); pintaResumen(); pintaArmado(); actualiza();
+  window.__pedido = { mensaje, waUrl };
+})();
+</script>
+  </body>
+</html>
