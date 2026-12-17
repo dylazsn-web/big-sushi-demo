@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Big Sushi · Sushi en Rancagua</title>
-    <meta name="description" content="Sushi en Rancagua, Av. España 41. Vea la carta, arme su roll y envíe su pedido por WhatsApp para retirar en el local." />
+    <meta name="description" content="Sushi en Rancagua, Av. España 41. Vea la carta, arme su roll y envíe su pedido por WhatsApp, para retirar o con despacho." />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#E5322B" />
     <meta property="og:title" content="Big Sushi · Sushi en Rancagua" />
-    <meta property="og:description" content="Sushi en Rancagua, Av. España 41. Vea la carta, arme su roll y envíe su pedido por WhatsApp para retirar en el local." />
+    <meta property="og:description" content="Sushi en Rancagua, Av. España 41. Vea la carta, arme su roll y envíe su pedido por WhatsApp, para retirar o con despacho." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CL" />
     <meta property="og:url" content="https://dylazsn-web.github.io/big-sushi-demo/" />
@@ -150,7 +150,7 @@
         <a href="#dia" style="--r: 3deg">Cómo pedir</a>
         <a href="#visitar" style="--r: -2deg">Dónde estamos</a>
       </nav>
-      <a class="botao botao--nori nav__cta" href="#pedido" style="--r: -3deg"><span class="nav__cta-largo">Pedir para retiro</span><span class="nav__cta-corto" aria-hidden="true">Pedir</span></a>
+      <a class="botao botao--nori nav__cta" href="#pedido" style="--r: -3deg"><span class="nav__cta-largo">Hacer mi pedido</span><span class="nav__cta-corto" aria-hidden="true">Pedir</span></a>
     </header>
 
     <main>
@@ -174,13 +174,13 @@
         <svg class="selo" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="98" />
           <defs><path id="selo-volta" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" /></defs>
-          <text><textPath href="#selo-volta" textLength="458" lengthAdjust="spacing">SUSHI • PARA RETIRO • RANCAGUA •</textPath></text>
+          <text><textPath href="#selo-volta" textLength="458" lengthAdjust="spacing">SUSHI • PARA LLEVAR • RANCAGUA •</textPath></text>
           <text class="selo__meio" x="100" y="114" text-anchor="middle" lang="ja">すし</text>
         </svg>
-        <p class="hero__frase">Mire la carta, arme su roll y envíe su pedido por WhatsApp para retirar en el local.</p>
+        <p class="hero__frase">Mire la carta, arme su roll y envíe su pedido por WhatsApp, para retirar o con despacho.</p>
         <div class="hero__pedido">
           <p class="hero__hoje"><span class="ponto"></span><span class="hero__hoje-texto">Atendiendo lun a sáb, 12:30 a 22:45</span></p>
-          <a class="botao botao--arroz" href="#pedido">Pedir para retiro</a>
+          <a class="botao botao--arroz" href="#pedido">Hacer mi pedido</a>
         </div>
       </section>
       <div class="faixas" aria-label="Platos de la casa">
@@ -208,7 +208,7 @@
           <article class="hora" data-cor="#A8C83A" data-texto="#16181B">
             <h2 class="hora__num">3</h2>
             <h3 class="hora__titulo">Envíe por WhatsApp</h3>
-            <p class="hora__texto">Se abre WhatsApp con el mensaje ya escrito. El local confirma el total y el retiro.</p>
+            <p class="hora__texto">Se abre WhatsApp con el mensaje ya escrito. El local confirma el total y la entrega.</p>
             <div class="hora__fotos hora__fotos--uma">
               <img src="./assets/dia-15-DnAnievZ.webp" alt="Rolls cubiertos en ciboulette con salmón, palta y queso crema" width="960" height="1200" loading="lazy" />
             </div>
@@ -272,11 +272,11 @@
         <div class="pedido__cab">
           <p class="pedido__eti">Su pedido</p>
           <h2 class="pedido__titulo" id="pedido-titulo">Arme su pedido</h2>
-          <p class="pedido__intro">Arme su propio roll o elija de la carta, revise el resumen y envíe su pedido por WhatsApp. El local confirma el total y el retiro.</p>
+          <p class="pedido__intro">Arme su propio roll o elija de la carta, revise el resumen y envíe su pedido por WhatsApp. El local confirma el total y la entrega.</p>
         </div>
         <div class="pedido__cuerpo">
           <div class="pedido__carta">
-            <p class="pedido__solo">Retiro en el local</p>
+            <fieldset class="arm__campo entrega" style="margin-bottom:28px"><legend>Cómo lo quiere recibir</legend><div class="arm__chips"><label class="arm__chip"><input type="radio" name="entrega" value="retiro" checked /><span>Retiro en el local</span></label><label class="arm__chip"><input type="radio" name="entrega" value="despacho" /><span>Despacho a domicilio</span></label></div><p class="arm__intro entrega__aviso" style="margin-top:10px" hidden>El local confirma si llega a su dirección y el costo del despacho.</p></fieldset>
 
         <div class="arm" id="armado">
           <h3 class="pedido__grupo-titulo">Arme su roll</h3>
@@ -288,6 +288,47 @@
           <button type="button" class="botao botao--wasabi arm__agregar" data-accion="agregar-roll" disabled>Agregar este roll a mi pedido</button>
         </div>
 
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Hand roll</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="hr-pollo">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Hand roll de pollo, carne, champiñón o palmito</p>
+                  <p class="pitem__detalle">Base de queso y palta o queso y cebollín. Indique relleno y base en la nota</p>
+                  <p class="pitem__precio">$2.590</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Hand roll de pollo, carne, champiñón o palmito">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Hand roll de pollo, carne, champiñón o palmito" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Hand roll de pollo, carne, champiñón o palmito">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Hand roll de pollo, carne, champiñón o palmito (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="hr-camaron">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Hand roll de camarón o salmón</p>
+                  <p class="pitem__detalle">Base de queso y palta o queso y cebollín. Indique relleno y base en la nota</p>
+                  <p class="pitem__precio">$3.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Hand roll de camarón o salmón">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Hand roll de camarón o salmón" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Hand roll de camarón o salmón">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Hand roll de camarón o salmón (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
         <div class="pedido__grupo">
           <h3 class="pedido__grupo-titulo">Roll sin arroz</h3>
           <ul class="pedido__lista">
@@ -447,6 +488,42 @@
         <div class="pedido__grupo">
           <h3 class="pedido__grupo-titulo">Bandejas</h3>
           <ul class="pedido__lista">
+            <li class="pitem" data-id="b20">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">20 piezas, mixtas o en tempura</p>
+                  <p class="pitem__detalle">Pollo en tempura y pollo en palta, 10 piezas de cada uno. Indique mixtas o en tempura en la nota</p>
+                  <p class="pitem__precio">$6.990</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 20 piezas, mixtas o en tempura">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 20 piezas, mixtas o en tempura" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 20 piezas, mixtas o en tempura">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 20 piezas, mixtas o en tempura (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="b30">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">30 piezas, mixtas o en tempura</p>
+                  <p class="pitem__detalle">Pollo, kanikama y camarón, 10 piezas de cada uno. En tempura cambian los rellenos: indíquelo en la nota</p>
+                  <p class="pitem__precio">$9.490</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 30 piezas, mixtas o en tempura">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 30 piezas, mixtas o en tempura" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 30 piezas, mixtas o en tempura">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 30 piezas, mixtas o en tempura (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
             <li class="pitem" data-id="b50-mix">
               <div class="pitem__fila">
                 <div class="pitem__txt">
@@ -575,6 +652,190 @@
             </li>
           </ul>
         </div>
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Vegetariano</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="veg-gohan">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Gohan vegetariano</p>
+                  <p class="pitem__detalle">Queso, palta y cebollín, con 2 rellenos a elección: champiñón, palmito, espárrago, choclo o pimentón. Indíquelos en la nota</p>
+                  <p class="pitem__precio">$4.990</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Gohan vegetariano">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Gohan vegetariano" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Gohan vegetariano">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Gohan vegetariano (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="veg-40">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">40 piezas vegetarianas</p>
+                  <p class="pitem__detalle">Champiñón y choclo en tempura, palmito en palta y palta en ciboulette, 10 piezas de cada uno</p>
+                  <p class="pitem__precio">$12.290</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 40 piezas vegetarianas">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 40 piezas vegetarianas" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 40 piezas vegetarianas">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 40 piezas vegetarianas (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Papas y chorrillanas</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="pf-ch">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Papas fritas chicas</p>
+                  <p class="pitem__precio">$1.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Papas fritas chicas">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Papas fritas chicas" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Papas fritas chicas">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Papas fritas chicas (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="pf-me">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Papas fritas medianas</p>
+                  <p class="pitem__precio">$2.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Papas fritas medianas">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Papas fritas medianas" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Papas fritas medianas">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Papas fritas medianas (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="pf-gr">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Papas fritas grandes</p>
+                  <p class="pitem__precio">$3.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Papas fritas grandes">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Papas fritas grandes" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Papas fritas grandes">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Papas fritas grandes (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="ch-ch">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Chorrillana chica</p>
+                  <p class="pitem__detalle">Papas fritas, carne de vacuno, cebolla caramelizada, chorizo y huevo</p>
+                  <p class="pitem__precio">$8.990</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Chorrillana chica">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Chorrillana chica" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Chorrillana chica">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Chorrillana chica (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="ch-gr">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Chorrillana grande</p>
+                  <p class="pitem__detalle">Papas fritas, carne de vacuno, cebolla caramelizada, chorizo y huevo</p>
+                  <p class="pitem__precio">$12.990</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Chorrillana grande">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Chorrillana grande" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Chorrillana grande">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Chorrillana grande (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="sp">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Salchipapa</p>
+                  <p class="pitem__precio">$3.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Salchipapa">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Salchipapa" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Salchipapa">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Salchipapa (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="spo">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Salchipollo</p>
+                  <p class="pitem__precio">$3.990</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Salchipollo">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Salchipollo" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Salchipollo">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Salchipollo (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="spe">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Salchipollo especial</p>
+                  <p class="pitem__precio">$5.490</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Salchipollo especial">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Salchipollo especial" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Salchipollo especial">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Salchipollo especial (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
             <p class="pedido__pie">Precios de referencia de la carta del local. El local confirma el total.</p>
           </div>
           <aside class="pedido__resumen" id="pedido-resumen" aria-label="Resumen de su pedido"></aside>
@@ -601,7 +862,7 @@
         </div>
       </section>
       <div class="faixas faixas--uma" style="--antes: var(--salmao)" aria-hidden="true">
-        <div class="faixa faixa--nori faixa--avisos"><div class="faixa__trilho"><span class="faixa__item">Carta y pedido en un solo lugar<span class="faixa__bola"></span></span><span class="faixa__item">Retiro en el local o pedido por WhatsApp<span class="faixa__bola"></span></span><span class="faixa__item">Precios de referencia de la carta del local<span class="faixa__bola"></span></span><span class="faixa__item">Av. España 41, Rancagua<span class="faixa__bola"></span></span></div></div>
+        <div class="faixa faixa--nori faixa--avisos"><div class="faixa__trilho"><span class="faixa__item">Carta y pedido en un solo lugar<span class="faixa__bola"></span></span><span class="faixa__item">Retiro en el local o despacho a domicilio<span class="faixa__bola"></span></span><span class="faixa__item">Precios de referencia de la carta del local<span class="faixa__bola"></span></span><span class="faixa__item">Av. España 41, Rancagua<span class="faixa__bola"></span></span></div></div>
       </div>
       <footer class="fecho" id="visitar">
         <img src="./assets/recorte-16-Dg6DOyuG.webp" alt="Roll cubierto con ceviche, limón y jengibre" width="1000" height="1140" class="fecho__combinado" loading="lazy" />
@@ -611,7 +872,7 @@
             <p class="comanda__end">Av. España 41 · Rancagua · O'Higgins<br /><a class="comanda__mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Big+sushi+Rancagua+Av.+Espa%C3%B1a+41" target="_blank" rel="noopener">Cómo llegar ↗</a></p>
             <ul class="comanda__horas">
               <li><span>Lun a sáb</span><i></i><span>12:30 a 22:45</span></li>
-              <li><span>Pedido</span><i></i><span>Por WhatsApp, retiro en el local</span></li>
+              <li><span>Pedido</span><i></i><span>Por WhatsApp, retiro o despacho</span></li>
               <li><span>Total</span><i></i><span>Lo confirma el local</span></li>
             </ul>
             <div class="comanda__links">
@@ -620,7 +881,7 @@
               <a href="https://wa.me/56973195934" target="_blank" rel="noopener">WhatsApp</a>
               <a class="comanda__tel" href="https://wa.me/56973195934" target="_blank" rel="noopener">+56 9 7319 5934</a>
             </div>
-            <a class="botao botao--nori comanda__botao" href="#pedido">Pedir para retiro</a>
+            <a class="botao botao--nori comanda__botao" href="#pedido">Hacer mi pedido</a>
             <p class="comanda__obrigado">¡Arigatō! Vuelva con hambre.</p>
             <p class="comanda__pe">© 2026 Big Sushi</p>
           </div>
@@ -631,7 +892,7 @@
 
     <p class="fresco" aria-hidden="true">¡Pídalo!</p>
     <script type="application/json" id="datos-local">{"horarios":[{"horas":"12:30 a 22:45","dias":[1,2,3,4,5,6]}],"passos":["Cargando la carta…","Preparando el arroz…","Casi listo…","¡Itadakimasu!"]}</script>
-  <script type="application/json" id="pedido-datos">{"nombre":"Big Sushi","whatsapp":"56973195934","etiqueta":"Su pedido","titulo":"Arme su pedido","intro":"Arme su propio roll o elija de la carta, revise el resumen y envíe su pedido por WhatsApp. El local confirma el total y el retiro.","entregas":[{"id":"retiro","label":"Retiro en el local","mensaje":"Retiro en el local"}],"fecha":false,"saludo":"Hola Big Sushi, quisiera hacer un pedido para retirar en el local","cierreMensaje":"Revisé este resumen y confirmo que es lo que quiero pedir. Quedo atento a que me confirmen el total y el retiro.","pieCarta":"Precios de referencia de la carta del local. El local confirma el total.","armado":{"titulo":"Arme su roll","intro":"Elija base, envoltura y relleno. Todo roll envuelto en salmón cuesta $4.500; con otra envoltura, el precio de referencia es el del relleno y el local lo confirma.","base":["Queso y palta","Queso y cebollín"],"envoltura":["Salmón","Nori","Tempura","Palta","Sésamo","Queso","Ciboulette"],"rellenos":[{"id":"pollo","nombre":"Pollo","precio":2990},{"id":"salmon","nombre":"Salmón","precio":3190},{"id":"carne","nombre":"Carne","precio":3190},{"id":"kanikama","nombre":"Kanikama","precio":2990},{"id":"champinon","nombre":"Champiñón","precio":3190},{"id":"esparrago","nombre":"Espárrago","precio":2990},{"id":"camaron","nombre":"Camarón","precio":3190},{"id":"palmito","nombre":"Palmito","precio":2990},{"id":"choclo","nombre":"Choclo","precio":2990}],"salmonPrecio":4500},"grupos":[{"titulo":"Roll sin arroz","items":[{"id":"sa-nori","nombre":"Roll sin arroz, nori o tempura","detalle":"3 rellenos a elección. Indíquelos en la nota","precio":4490},{"id":"sa-queso","nombre":"Roll sin arroz, envuelto en queso o palta","detalle":"3 rellenos a elección. Indíquelos en la nota","precio":5490},{"id":"sa-salmon","nombre":"Roll sin arroz, envuelto en salmón","detalle":"3 rellenos a elección. Indíquelos en la nota","precio":6490}]},{"titulo":"Premium Big Sushi","items":[{"id":"ceviche","nombre":"Ceviche Big Sushi","precio":6990},{"id":"acevichado","nombre":"Roll Acevichado","detalle":"Camarones apanados, queso y palta. Envoltura a elección (tempura, palta o queso): indíquela en la nota","precio":8490},{"id":"gohan-mar","nombre":"Gohan Mariscos","detalle":"Arroz, queso, palta, cebollín, camarón y salmón","precio":5990},{"id":"gohan-mar-ap","nombre":"Apanado adicional para Gohan Mariscos","precio":1200},{"id":"gohan-mixto","nombre":"Gohan Mixto","detalle":"Pollo y carne","precio":4990}]},{"titulo":"Bandejas","items":[{"id":"b50-mix","nombre":"50 piezas mixtas","detalle":"Pollo, salmón, camarón, carne y palta, 10 piezas de cada uno","precio":16490},{"id":"b50-temp","nombre":"50 piezas en tempura","detalle":"Camarón, salmón, carne, pollo y palta, 10 piezas de cada uno"},{"id":"b60-mix","nombre":"60 piezas mixtas","detalle":"Pollo, kanikama, camarón, palmito, choclo y carne, 10 piezas de cada uno","precio":14490},{"id":"b60-temp","nombre":"60 piezas en tempura","detalle":"Pollo, palmito, carne, kanikama, camarón y champiñón, 10 piezas de cada uno"},{"id":"b60-prem","nombre":"60 piezas Premium","detalle":"Pollo, salmón, carne, kanikama, camarón y pollo, 10 piezas de cada uno","precio":19990},{"id":"b80","nombre":"80 piezas, mixtas o en tempura","detalle":"Indique mixtas o en tempura en la nota","precio":22490},{"id":"b100","nombre":"100 piezas, mixtas o en tempura","detalle":"Indique mixtas o en tempura en la nota","precio":25990}]}]}</script>
+  <script type="application/json" id="pedido-datos">{"nombre":"Big Sushi","whatsapp":"56973195934","etiqueta":"Su pedido","titulo":"Arme su pedido","intro":"Arme su propio roll o elija de la carta, revise el resumen y envíe su pedido por WhatsApp. El local confirma el total y la entrega.","entregas":[{"id":"retiro","label":"Retiro en el local","mensaje":"Retiro en el local"},{"id":"despacho","label":"Despacho a domicilio","mensaje":"Despacho a domicilio (costo por confirmar)","direccion":true}],"fecha":false,"saludo":"Hola Big Sushi, quisiera hacer un pedido","cierreMensaje":"Revisé este resumen y confirmo que es lo que quiero pedir. Quedo atento a que me confirmen el total y la entrega.","pieCarta":"Precios de referencia de la carta del local. El local confirma el total.","armado":{"titulo":"Arme su roll","intro":"Elija base, envoltura y relleno. Todo roll envuelto en salmón cuesta $4.500; con otra envoltura, el precio de referencia es el del relleno y el local lo confirma.","base":["Queso y palta","Queso y cebollín"],"envoltura":["Salmón","Nori","Tempura","Palta","Sésamo","Queso","Ciboulette"],"rellenos":[{"id":"pollo","nombre":"Pollo","precio":2990},{"id":"salmon","nombre":"Salmón","precio":3190},{"id":"carne","nombre":"Carne","precio":3190},{"id":"kanikama","nombre":"Kanikama","precio":2990},{"id":"champinon","nombre":"Champiñón","precio":3190},{"id":"esparrago","nombre":"Espárrago","precio":2990},{"id":"camaron","nombre":"Camarón","precio":3190},{"id":"palmito","nombre":"Palmito","precio":2990},{"id":"choclo","nombre":"Choclo","precio":2990}],"salmonPrecio":4500},"grupos":[{"titulo":"Hand roll","items":[{"id":"hr-pollo","nombre":"Hand roll de pollo, carne, champiñón o palmito","detalle":"Base de queso y palta o queso y cebollín. Indique relleno y base en la nota","precio":2590},{"id":"hr-camaron","nombre":"Hand roll de camarón o salmón","detalle":"Base de queso y palta o queso y cebollín. Indique relleno y base en la nota","precio":3000}]},{"titulo":"Roll sin arroz","items":[{"id":"sa-nori","nombre":"Roll sin arroz, nori o tempura","detalle":"3 rellenos a elección. Indíquelos en la nota","precio":4490},{"id":"sa-queso","nombre":"Roll sin arroz, envuelto en queso o palta","detalle":"3 rellenos a elección. Indíquelos en la nota","precio":5490},{"id":"sa-salmon","nombre":"Roll sin arroz, envuelto en salmón","detalle":"3 rellenos a elección. Indíquelos en la nota","precio":6490}]},{"titulo":"Premium Big Sushi","items":[{"id":"ceviche","nombre":"Ceviche Big Sushi","precio":6990},{"id":"acevichado","nombre":"Roll Acevichado","detalle":"Camarones apanados, queso y palta. Envoltura a elección (tempura, palta o queso): indíquela en la nota","precio":8490},{"id":"gohan-mar","nombre":"Gohan Mariscos","detalle":"Arroz, queso, palta, cebollín, camarón y salmón","precio":5990},{"id":"gohan-mar-ap","nombre":"Apanado adicional para Gohan Mariscos","precio":1200},{"id":"gohan-mixto","nombre":"Gohan Mixto","detalle":"Pollo y carne","precio":4990}]},{"titulo":"Bandejas","items":[{"id":"b20","nombre":"20 piezas, mixtas o en tempura","detalle":"Pollo en tempura y pollo en palta, 10 piezas de cada uno. Indique mixtas o en tempura en la nota","precio":6990},{"id":"b30","nombre":"30 piezas, mixtas o en tempura","detalle":"Pollo, kanikama y camarón, 10 piezas de cada uno. En tempura cambian los rellenos: indíquelo en la nota","precio":9490},{"id":"b50-mix","nombre":"50 piezas mixtas","detalle":"Pollo, salmón, camarón, carne y palta, 10 piezas de cada uno","precio":16490},{"id":"b50-temp","nombre":"50 piezas en tempura","detalle":"Camarón, salmón, carne, pollo y palta, 10 piezas de cada uno"},{"id":"b60-mix","nombre":"60 piezas mixtas","detalle":"Pollo, kanikama, camarón, palmito, choclo y carne, 10 piezas de cada uno","precio":14490},{"id":"b60-temp","nombre":"60 piezas en tempura","detalle":"Pollo, palmito, carne, kanikama, camarón y champiñón, 10 piezas de cada uno"},{"id":"b60-prem","nombre":"60 piezas Premium","detalle":"Pollo, salmón, carne, kanikama, camarón y pollo, 10 piezas de cada uno","precio":19990},{"id":"b80","nombre":"80 piezas, mixtas o en tempura","detalle":"Indique mixtas o en tempura en la nota","precio":22490},{"id":"b100","nombre":"100 piezas, mixtas o en tempura","detalle":"Indique mixtas o en tempura en la nota","precio":25990}]},{"titulo":"Vegetariano","items":[{"id":"veg-gohan","nombre":"Gohan vegetariano","detalle":"Queso, palta y cebollín, con 2 rellenos a elección: champiñón, palmito, espárrago, choclo o pimentón. Indíquelos en la nota","precio":4990},{"id":"veg-40","nombre":"40 piezas vegetarianas","detalle":"Champiñón y choclo en tempura, palmito en palta y palta en ciboulette, 10 piezas de cada uno","precio":12290}]},{"titulo":"Papas y chorrillanas","items":[{"id":"pf-ch","nombre":"Papas fritas chicas","precio":1000},{"id":"pf-me","nombre":"Papas fritas medianas","precio":2000},{"id":"pf-gr","nombre":"Papas fritas grandes","precio":3000},{"id":"ch-ch","nombre":"Chorrillana chica","detalle":"Papas fritas, carne de vacuno, cebolla caramelizada, chorizo y huevo","precio":8990},{"id":"ch-gr","nombre":"Chorrillana grande","detalle":"Papas fritas, carne de vacuno, cebolla caramelizada, chorizo y huevo","precio":12990},{"id":"sp","nombre":"Salchipapa","precio":3000},{"id":"spo","nombre":"Salchipollo","precio":3990},{"id":"spe","nombre":"Salchipollo especial","precio":5490}]}]}</script>
 <script id="pedido-js">
 (() => {
   const cfg = JSON.parse(document.getElementById('pedido-datos').textContent);
@@ -698,6 +959,7 @@
     if (t.conPrecio) L.push('Subtotal de referencia: ' + fmt(t.subtotal) + (t.sinPrecio.length ? ' (no incluye: ' + t.sinPrecio.map((l) => l.it.nombre).join(', ') + '; precio a confirmar)' : ''));
     else L.push('Precio a confirmar por el local.');
     L.push('Los precios son de referencia; el local confirma el total.');
+    if (ent().direccion) L.push('El subtotal no incluye el despacho.');
     L.push('', cfg.cierreMensaje);
     return L.join('\n');
   }
@@ -752,7 +1014,7 @@
       totalHtml() +
       '<div class="resumen__datos">' +
         '<p><span>Entrega:</span> ' + esc(e.label) + '</p>' +
-        (e.direccion ? '<p><span>Dirección:</span> ' + esc(campos.direccion.trim()) + '</p>' : '') +
+        (e.direccion ? '<p><span>Dirección:</span> ' + esc(campos.direccion.trim()) + '</p><p><span>El subtotal no incluye el despacho.</span></p>' : '') +
         (pideFecha() ? '<p><span>Día preferido:</span> ' + esc(fechaBonita(campos.fecha)) + '</p><p><span>Hora preferida:</span> ' + esc(campos.hora) + '</p><p><span>El local confirma el día y la hora.</span></p>' : '') +
         (campos.nombre.trim() ? '<p><span>Nombre:</span> ' + esc(campos.nombre.trim()) + '</p>' : '') +
         (campos.general.trim() ? '<p><span>Nota general:</span> ' + esc(campos.general.trim()) + '</p>' : '') +
@@ -823,7 +1085,7 @@
     if (t.name === 'arm-base') { elegido.base = t.value; pintaArmado(); }
     if (t.name === 'arm-env') { elegido.env = t.value; pintaArmado(); }
     if (t.name === 'arm-rel') { elegido.rel = t.value; pintaArmado(); }
-    if (t.name === 'entrega') { entrega = t.value; paso = 'edicion'; pintaResumen(); }
+    if (t.name === 'entrega') { entrega = t.value; $('.entrega__aviso').hidden = entrega !== 'despacho'; paso = 'edicion'; pintaResumen(); }
     if (t.dataset.c) campos[t.dataset.c] = t.value;
     if (t.dataset.accion === 'confirmo') {
       const a = $('a[data-accion=enviar]', el);
