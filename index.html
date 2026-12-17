@@ -896,6 +896,10 @@
 <script id="pedido-js">
 (() => {
   const cfg = JSON.parse(document.getElementById('pedido-datos').textContent);
+  // ?prueba=569XXXXXXXX manda el pedido de muestra a ese número, sin tocar el del local
+  const prueba = (new URLSearchParams(location.search).get('prueba') || '').replace(/\D/g, '');
+  const esPrueba = /^569\d{8}$/.test(prueba);
+  if (esPrueba) { cfg.whatsapp = prueba; cfg.saludo = '*PEDIDO DE PRUEBA*\n' + cfg.saludo; }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fmt = (n) => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -1019,6 +1023,7 @@
         (campos.nombre.trim() ? '<p><span>Nombre:</span> ' + esc(campos.nombre.trim()) + '</p>' : '') +
         (campos.general.trim() ? '<p><span>Nota general:</span> ' + esc(campos.general.trim()) + '</p>' : '') +
       '</div>' +
+      (esPrueba ? '<p class="resumen__datos"><b>Pedido de prueba.</b> Llega al +' + prueba.replace(/(56)(9)(\d{4})(\d{4})/, '$1 $2 $3 $4') + '</p>' : '') +
       '<label class="resumen__conf"><input type="checkbox" data-accion="confirmo" /><span>Confirmo que este es el pedido que quiero enviar.</span></label>' +
       '<div class="resumen__acciones"><a class="botao botao--wasabi" data-accion="enviar" role="link" aria-disabled="true" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
       '<button type="button" class="botao botao--nori" data-accion="editar">Volver a editar</button></div>';
